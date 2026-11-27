@@ -1,4 +1,3 @@
-import { toString as uint8ArrayToString } from 'uint8arrays/to-string'
 import execaUtil from './execa.js'
 import type { DefaultEncodingOption, EncodingOption, Options } from 'execa'
 
@@ -11,10 +10,11 @@ export interface WaitForOutputOptions<EncodingType extends EncodingOption = Defa
  * When this happens the process is killed.
  */
 export async function waitForOutput (expectedOutput: string, command: string, args: string[] = [], opts: WaitForOutputOptions = {}): Promise<void> {
+  const decoder = new TextDecoder()
   const proc = execaUtil(command, args, { ...opts, all: true }, (exec) => {
     exec.all?.on('data', (data) => {
       process.stdout.write(data)
-      output += typeof data === 'string' ? data : uint8ArrayToString(data)
+      output += typeof data === 'string' ? data : decoder.decode(data, { stream: true })
 
       if (output.includes(expectedOutput)) {
         foundExpectedOutput = true
