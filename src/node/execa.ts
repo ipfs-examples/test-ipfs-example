@@ -1,4 +1,5 @@
-import { execa, type ExecaChildProcess, type Options, type DefaultEncodingOption } from 'execa'
+import { execa } from 'execa'
+import type { ExecaChildProcess, Options, DefaultEncodingOption } from 'execa'
 
 function execaUtil (command: string, args: string[], opts: Options<'buffer'>, callback?: (proc: ExecaChildProcess<Buffer>) => void): ExecaChildProcess<Buffer>
 function execaUtil (command: string, args?: string[], opts?: Options<DefaultEncodingOption>, callback?: (proc: ExecaChildProcess<string>) => void): ExecaChildProcess<string>
