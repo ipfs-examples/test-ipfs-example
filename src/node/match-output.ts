@@ -1,4 +1,5 @@
 import pDefer from 'p-defer'
+import { toString as uint8ArrayToString } from 'uint8arrays/to-string'
 import execaUtil from './execa.js'
 import type { DefaultEncodingOption, EncodingOption, ExecaChildProcess, Options } from 'execa'
 
@@ -19,12 +20,11 @@ export interface MatchOutputResult {
 export async function matchOutput (matcher: RegExp, command: string, args: string[] = [], opts: WaitForOutputOptions = {}): Promise<MatchOutputResult> {
   const foundMatch = pDefer<string[]>()
 
-  const decoder = new TextDecoder()
   const proc = execaUtil(command, args, { ...opts, all: true }, (exec) => {
     exec.all?.on('data', (data) => {
       process.stdout.write(data)
 
-      output += typeof data === 'string' ? data : decoder.decode(data, { stream: true })
+      output += typeof data === 'string' ? data : uint8ArrayToString(data)
 
       const matches = matcher.exec(output)
 
