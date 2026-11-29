@@ -1,5 +1,6 @@
-import { test, expect, type TestType, type PlaywrightTestArgs, type PlaywrightWorkerArgs, type PlaywrightWorkerOptions } from '@playwright/test'
+import { test, expect } from '@playwright/test'
 import { servers } from './servers.js'
+import type { TestType, PlaywrightTestArgs, PlaywrightWorkerArgs, PlaywrightWorkerOptions } from '@playwright/test'
 
 export interface ServerConfig {
   port?: number
